@@ -1,0 +1,4 @@
+POST http://localhost:3000/redact
+Content-Type: text/plain
+
+nt
