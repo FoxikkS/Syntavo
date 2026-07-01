@@ -20,8 +20,6 @@ import (
 
 const appName = "Syntavo"
 
-// DWMWA_USE_IMMERSIVE_DARK_MODE: makes the native window title bar dark
-// instead of the default light one, so it matches the app's dark theme.
 const dwmwaUseImmersiveDarkMode = 20
 
 func showError(message string) {
@@ -59,8 +57,6 @@ func main() {
 	port := flag.String("port", "0", "port to listen on (0 = pick any free port)")
 	flag.Parse()
 
-	// Port 0 lets the OS pick any free port, so a leftover/old instance
-	// occupying a fixed port can never block startup.
 	ln, err := net.Listen("tcp", "127.0.0.1:"+*port)
 	if err != nil {
 		if *headless {
@@ -77,7 +73,6 @@ func main() {
 		log.Fatal(newApp().Listener(ln))
 	}
 
-	// WebView2's window and message loop must run on the thread that created it.
 	runtime.LockOSThread()
 
 	go func() {

@@ -7,6 +7,6 @@ import (
 
 func ChatRouters(app *fiber.App) {
 
-	app.Post("/redact", controllers.FullRedactController)
+	app.Post("/redact", controllers.SyntavoController)
 
 }

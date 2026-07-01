@@ -1,5 +1,9 @@
 import { useEffect, useState } from "react";
 import { MODELS } from "../constants.js";
+import { spawnRipple } from "../lib/ripple.js";
+import { STRINGS } from "../strings.js";
+
+const t = STRINGS.modelPicker;
 
 export default function ModelPickerModal({ open, currentModel, onSelect, onClose }) {
   const [custom, setCustom] = useState("");
@@ -32,19 +36,27 @@ export default function ModelPickerModal({ open, currentModel, onSelect, onClose
     >
       <div className="modal" role="dialog" aria-modal="true" aria-labelledby="modelModalTitle">
         <div className="modal__header">
-          <h3 id="modelModalTitle">Выбор модели</h3>
-          <button type="button" className="icon-btn" title="Закрыть" onClick={onClose}>
+          <h3 id="modelModalTitle">{t.title}</h3>
+          <button
+            type="button"
+            className="icon-btn ripple-surface"
+            title={t.close}
+            onMouseDown={spawnRipple}
+            onClick={onClose}
+          >
             ✕
           </button>
         </div>
 
         <div className="modal__body">
           <div className="model-list">
-            {MODELS.map((m) => (
+            {MODELS.map((m, i) => (
               <button
                 key={m.id}
                 type="button"
-                className={`model-option${m.id === currentModel ? " is-selected" : ""}`}
+                style={{ animationDelay: `${i * 35}ms` }}
+                className={`model-option ripple-surface${m.id === currentModel ? " is-selected" : ""}`}
+                onMouseDown={spawnRipple}
                 onClick={() => selectAndClose(m.id)}
               >
                 <span className="model-option__name">{m.id}</span>
@@ -54,24 +66,25 @@ export default function ModelPickerModal({ open, currentModel, onSelect, onClose
           </div>
 
           <div className="model-custom">
-            <label htmlFor="customModelInput">Своя модель</label>
+            <label htmlFor="customModelInput">{t.customLabel}</label>
             <div className="input-with-action">
               <input
                 id="customModelInput"
                 type="text"
-                placeholder="например: llama3.1:8b"
+                placeholder={t.customPlaceholder}
                 value={custom}
                 onChange={(e) => setCustom(e.target.value)}
               />
               <button
                 type="button"
-                className="btn btn--primary btn--small"
+                className="btn btn--primary btn--small ripple-surface"
+                onMouseDown={spawnRipple}
                 onClick={() => {
                   const value = custom.trim();
                   if (value) selectAndClose(value);
                 }}
               >
-                Выбрать
+                {t.customSubmit}
               </button>
             </div>
           </div>

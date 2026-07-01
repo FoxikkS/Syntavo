@@ -3,7 +3,9 @@ import Sidebar from "./components/Sidebar.jsx";
 import AgentPanel from "./components/AgentPanel.jsx";
 import TextPanel from "./components/TextPanel.jsx";
 import ModelPickerModal from "./components/ModelPickerModal.jsx";
+import Starfield from "./components/Starfield.jsx";
 import { useLocalStorage } from "./hooks/useLocalStorage.js";
+import { STRINGS } from "./strings.js";
 
 export default function App() {
   const [activeTab, setActiveTab] = useState("agent");
@@ -13,44 +15,52 @@ export default function App() {
   const [modelPickerOpen, setModelPickerOpen] = useState(false);
 
   return (
-    <div className="app">
-      <header className="app__header">
-        <div className="app__title">
-          <span className="app__logo">
-            <span className="app__logo-mark">S</span>
-          </span>
-          <div>
-            <h1>
-              Syntavo<span className="app__title-dot">.</span>
-            </h1>
-            <p>Приводит текст в порядок — орфография и стиль за секунды</p>
+    <>
+      <Starfield />
+      <div className="app">
+        <header className="app__header">
+          <div className="app__title">
+            <span className="app__logo">
+              <span className="app__logo-mark">S</span>
+            </span>
+            <div>
+              <h1>
+                {STRINGS.app.title}
+                <span className="app__title-dot">{STRINGS.app.titleAccent}</span>
+              </h1>
+              <p>{STRINGS.app.tagline}</p>
+            </div>
           </div>
-        </div>
-      </header>
+        </header>
 
-      <main className="shell">
-        <Sidebar active={activeTab} onChange={setActiveTab} />
+        <main className="shell">
+          <Sidebar active={activeTab} onChange={setActiveTab} />
 
-        <div className="tabcontent">
-          <AgentPanel
-            hidden={activeTab !== "agent"}
-            apiKey={apiKey}
-            setApiKey={setApiKey}
-            model={model}
-            agent={agent}
-            setAgent={setAgent}
-            onOpenModelPicker={() => setModelPickerOpen(true)}
-          />
-          <TextPanel hidden={activeTab !== "text"} apiKey={apiKey} model={model} agent={agent} />
-        </div>
-      </main>
+          <div className="tabcontent">
+            <AgentPanel
+              hidden={activeTab !== "agent"}
+              apiKey={apiKey}
+              setApiKey={setApiKey}
+              model={model}
+              onOpenModelPicker={() => setModelPickerOpen(true)}
+            />
+            <TextPanel
+              hidden={activeTab !== "text"}
+              apiKey={apiKey}
+              model={model}
+              agent={agent}
+              setAgent={setAgent}
+            />
+          </div>
+        </main>
 
-      <ModelPickerModal
-        open={modelPickerOpen}
-        currentModel={model}
-        onSelect={setModel}
-        onClose={() => setModelPickerOpen(false)}
-      />
-    </div>
+        <ModelPickerModal
+          open={modelPickerOpen}
+          currentModel={model}
+          onSelect={setModel}
+          onClose={() => setModelPickerOpen(false)}
+        />
+      </div>
+    </>
   );
 }

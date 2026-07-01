@@ -9,11 +9,8 @@ export const MODELS = [
 ];
 
 export const AGENT_OPTIONS = [
-  { key: "spelling_agent", label: "Орфография" },
-  { key: "full_redactor_agent", label: "Полное исправление" },
+  { key: "spelling_agent", label: "Орфография", desc: "Исправит только опечатки и ошибки написания" },
+  { key: "punctuation_agent", label: "Пунктуация", desc: "Расставит и исправит знаки препинания" },
+  { key: "style_agent", label: "Стиль", desc: "Улучшит стиль, читаемость и выразительность текста" },
+  { key: "full_redactor_agent", label: "Полное исправление", desc: "Исправит ошибки и улучшит стиль текста" },
 ];
-
-export const AGENT_HINTS = {
-  spelling_agent: "Исправит только опечатки и ошибки написания",
-  full_redactor_agent: "Исправит ошибки и улучшит стиль текста",
-};

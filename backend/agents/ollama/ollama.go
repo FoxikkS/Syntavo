@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"net/http"
+
 	"pipi/ai-agent/backend/data/prompts"
 )
 
@@ -22,134 +23,57 @@ type Response struct {
 	Message Message `json:"message"`
 }
 
-func FullRedactorAgent(text, apiKey, model string) (string, error) {
-
-	const promptRedactor = prompts.RedactorPrompt
-
+func runAgent(systemPrompt, text, apiKey, model string) (string, error) {
 	reqBody := Request{
 		Model: model,
 		Messages: []Message{
-			{
-				Role:    "system",
-				Content: promptRedactor,
-			},
-			{
-				Role:    "user",
-				Content: text,
-			},
+			{Role: "system", Content: systemPrompt},
+			{Role: "user", Content: text},
 		},
 		Stream: false,
 	}
 
 	data, err := json.Marshal(reqBody)
-
 	if err != nil {
 		return "", err
 	}
 
-	req, err := http.NewRequest(
-		"POST",
-		"https://ollama.com/api/chat",
-		bytes.NewBuffer(data),
-	)
-
+	req, err := http.NewRequest("POST", "https://ollama.com/api/chat", bytes.NewBuffer(data))
 	if err != nil {
 		return "", err
 	}
 
-	req.Header.Set(
-		"Authorization",
-		"Bearer "+apiKey,
-	)
-
-	req.Header.Set(
-		"Content-Type",
-		"application/json",
-	)
+	req.Header.Set("Authorization", "Bearer "+apiKey)
+	req.Header.Set("Content-Type", "application/json")
 
 	client := &http.Client{}
 
 	resp, err := client.Do(req)
-
 	if err != nil {
 		return "", err
 	}
-
 	defer resp.Body.Close()
 
 	var result Response
-
-	err = json.NewDecoder(resp.Body).Decode(&result)
-
-	if err != nil {
+	if err := json.NewDecoder(resp.Body).Decode(&result); err != nil {
 		return "", err
 	}
 
 	return result.Message.Content, nil
 }
 
+func FullRedactorAgent(text, apiKey, model string) (string, error) {
+	return runAgent(prompts.FullRedactorPrompt, text, apiKey, model)
+}
+
 func SpellingAgent(text, apiKey, model string) (string, error) {
+	return runAgent(prompts.SpellingPrompt, text, apiKey, model)
+}
 
-	const promptRedactor = prompts.SpellingPrompt
+func PunctuationAgent(text, apiKey, model string) (string, error) {
+	return runAgent(prompts.PunctuationPrompt, text, apiKey, model)
+}
 
-	reqBody := Request{
-		Model: model,
-		Messages: []Message{
-			{
-				Role:    "system",
-				Content: promptRedactor,
-			},
-			{
-				Role:    "user",
-				Content: text,
-			},
-		},
-		Stream: false,
-	}
-
-	data, err := json.Marshal(reqBody)
-
-	if err != nil {
-		return "", err
-	}
-
-	req, err := http.NewRequest(
-		"POST",
-		"https://ollama.com/api/chat",
-		bytes.NewBuffer(data),
-	)
-
-	if err != nil {
-		return "", err
-	}
-
-	req.Header.Set(
-		"Authorization",
-		"Bearer "+apiKey,
-	)
-
-	req.Header.Set(
-		"Content-Type",
-		"application/json",
-	)
-
-	client := &http.Client{}
-
-	resp, err := client.Do(req)
-
-	if err != nil {
-		return "", err
-	}
-
-	defer resp.Body.Close()
-
-	var result Response
-
-	err = json.NewDecoder(resp.Body).Decode(&result)
-
-	if err != nil {
-		return "", err
-	}
-
-	return result.Message.Content, nil
+func StyleAgent(text, apiKey, model string) (string, error) {
+	return runAgent(prompts.StylePrompt, text, apiKey, model)
 }

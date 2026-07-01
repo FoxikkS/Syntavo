@@ -1,8 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
 
-// Positions a floating "indicator" element under the active item of a
-// tab-like list, animating between positions via CSS transitions on
-// the indicator's own transform/size (see .tab__indicator / .segmented__indicator).
 export function useIndicator(activeKey, axis) {
   const indicatorRef = useRef(null);
   const itemRefs = useRef({});

@@ -10,8 +10,6 @@ export default defineConfig({
   },
   server: {
     proxy: {
-      // Lets `npm run dev` talk to the Go backend started with
-      // `go run ./backend/cmd -headless -port 3000`.
       "/redact": "http://127.0.0.1:3000",
     },
   },

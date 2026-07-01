@@ -1,8 +1,9 @@
 import { useIndicator } from "../hooks/useIndicator.js";
+import { STRINGS } from "../strings.js";
 
 const TABS = [
-  { key: "agent", icon: "⚙", label: "Агент" },
-  { key: "text", icon: "✎", label: "Текст" },
+  { key: "agent", icon: "⚙", label: STRINGS.tabs.agent },
+  { key: "text", icon: "✎", label: STRINGS.tabs.text },
 ];
 
 export default function Sidebar({ active, onChange }) {

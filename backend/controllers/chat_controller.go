@@ -12,7 +12,7 @@ type RedactRequest struct {
 	Agent  string `json:"agent"`
 }
 
-func FullRedactController(c fiber.Ctx) error {
+func SyntavoController(c fiber.Ctx) error {
 
 	var answer string
 	var body RedactRequest
@@ -32,6 +32,20 @@ func FullRedactController(c fiber.Ctx) error {
 
 	case "spelling_agent":
 		answer, err = ollama.SpellingAgent(
+			body.Text,
+			body.ApiKey,
+			body.Model,
+		)
+
+	case "punctuation_agent":
+		answer, err = ollama.PunctuationAgent(
+			body.Text,
+			body.ApiKey,
+			body.Model,
+		)
+
+	case "style_agent":
+		answer, err = ollama.StyleAgent(
 			body.Text,
 			body.ApiKey,
 			body.Model,
