@@ -1,4 +1,9 @@
 POST http://localhost:3000/redact
-Content-Type: text/plain
+Content-Type: application/json
 
-nt
+{
+  "text": "сделай текст красивее: превет друзья, йа сегодща щел дамой",
+  "apiKey": "768fff29175f4e6593d6c840413c85e3.ZHhYJvAmwwdehQJVFgAOL57_",
+  "model": "gemma4:31b",
+  "agent": "spelling_agent"
+}

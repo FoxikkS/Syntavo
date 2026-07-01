@@ -4,9 +4,8 @@ import (
 	"bytes"
 	"encoding/json"
 	"net/http"
+	"pipi/ai-agent/backend/data/prompts"
 )
-
-const API_KEY = "768fff29175f4e6593d6c840413c85e3.ZHhYJvAmwwdehQJVFgAOL57_"
 
 type Message struct {
 	Role    string `json:"role"`
@@ -23,13 +22,19 @@ type Response struct {
 	Message Message `json:"message"`
 }
 
-func RedactorAgent(text string) (string, error) {
+func FullRedactorAgent(text, apiKey, model string) (string, error) {
+
+	const promptRedactor = prompts.RedactorPrompt
 
 	reqBody := Request{
-		Model: "gemma4:31b",
+		Model: model,
 		Messages: []Message{
 			{
-				Role:    "ты ебантяй-лентяй, отвечай максимально тупо, искривляй слова, издевайся",
+				Role:    "system",
+				Content: promptRedactor,
+			},
+			{
+				Role:    "user",
 				Content: text,
 			},
 		},
@@ -54,7 +59,73 @@ func RedactorAgent(text string) (string, error) {
 
 	req.Header.Set(
 		"Authorization",
-		"Bearer "+API_KEY,
+		"Bearer "+apiKey,
+	)
+
+	req.Header.Set(
+		"Content-Type",
+		"application/json",
+	)
+
+	client := &http.Client{}
+
+	resp, err := client.Do(req)
+
+	if err != nil {
+		return "", err
+	}
+
+	defer resp.Body.Close()
+
+	var result Response
+
+	err = json.NewDecoder(resp.Body).Decode(&result)
+
+	if err != nil {
+		return "", err
+	}
+
+	return result.Message.Content, nil
+}
+
+func SpellingAgent(text, apiKey, model string) (string, error) {
+
+	const promptRedactor = prompts.SpellingPrompt
+
+	reqBody := Request{
+		Model: model,
+		Messages: []Message{
+			{
+				Role:    "system",
+				Content: promptRedactor,
+			},
+			{
+				Role:    "user",
+				Content: text,
+			},
+		},
+		Stream: false,
+	}
+
+	data, err := json.Marshal(reqBody)
+
+	if err != nil {
+		return "", err
+	}
+
+	req, err := http.NewRequest(
+		"POST",
+		"https://ollama.com/api/chat",
+		bytes.NewBuffer(data),
+	)
+
+	if err != nil {
+		return "", err
+	}
+
+	req.Header.Set(
+		"Authorization",
+		"Bearer "+apiKey,
 	)
 
 	req.Header.Set(
