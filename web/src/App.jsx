@@ -27,6 +27,7 @@ export default function App() {
               <h1>
                 {STRINGS.app.title}
                 <span className="app__title-dot">{STRINGS.app.titleAccent}</span>
+                <span className="app__version">{STRINGS.app.version}</span>
               </h1>
               <p>{STRINGS.app.tagline}</p>
             </div>

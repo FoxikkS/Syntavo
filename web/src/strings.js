@@ -2,6 +2,7 @@ export const STRINGS = {
   app: {
     title: "Syntavo",
     titleAccent: "/",
+    version: "v0.6.0",
     tagline: "Приводит текст в порядок — орфография и стиль за секунды",
   },
   tabs: {
